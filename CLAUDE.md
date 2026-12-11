@@ -49,6 +49,12 @@ Before every commit: `flutter analyze` is clean and `flutter test` passes.
 7. Don't bump the pinned/overridden packages (permission_handler, image, workmanager set, Kotlin 2.2.20, AGP 8.9.1) without a reason and a green build.
 8. Every module must stay switchable off in Me → Modules.
 
+## Where work happens
+
+The owner works in claude.ai/code cloud sessions on the `daily-hq` environment, which already has this repo attached
+and Flutter + the Android SDK installed by its setup script (`export PATH=/opt/sdk/flutter/bin:$PATH ANDROID_HOME=/opt/sdk/android`).
+Don't ask them to connect a repository, attach their computer, or run things locally. Just do the work in the session.
+
 ## Git
 
 Work on a branch, not `main`. Open a PR to `main`; CI ("Build APK") builds the arm64 and universal APKs.
