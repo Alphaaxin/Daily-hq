@@ -167,6 +167,17 @@ flutter build apk --release
 
 CI uses Flutter **3.35.7**. The `drift_schemas/` folder holds a snapshot of each database version; `test/data/migration_test.dart` upgrades real v1 and v2 databases to the latest schema (v3) to prove migrations keep your data. The prayer-time tests check `adhan` against an independent implementation of the solar formulas, to within 2½ minutes.
 
+### Claude Code on your own computer
+
+The repo is set up for Claude Code: `CLAUDE.md` gives it the project rules (it also pulls in `HANDOFF.md`), and `.claude/settings.json` pre-approves the routine Flutter commands and blocks edits to the generated `app_db.g.dart` and reads of signing keys.
+
+1. Install Flutter 3.35.7, Android Studio (or the Android SDK command-line tools) and Java 17. Check with `flutter doctor`.
+2. Install Claude Code: `npm install -g @anthropic-ai/claude-code` (needs Node 18+), or use the Claude desktop app.
+3. `git clone https://github.com/alphaaxin/daily-hq && cd daily-hq && flutter pub get`
+4. Run `claude` in that folder and sign in. To run the app on your phone, turn on USB debugging, plug it in, and ask Claude to `flutter run`.
+
+Personal overrides go in `.claude/settings.local.json` (not committed).
+
 ## Not yet verified on a real phone
 
 CI can't exercise these, so check them after installing: recording with the screen off, Gemini calls, Gmail sending, Google sign-in, home widgets, the Quick Settings tile and bubble, usage stats, and background jobs on Vivo's battery manager.
